@@ -27,7 +27,16 @@ In a strict same-start 10-trial real-robot evaluation on *"Pick up the sponge an
 
 ---
 
-## Real-Robot Demos
+## Side-by-Side Real-Robot Comparisons (Same 50 Demos, Same Desk)
+
+| ACT 20k + Temporal Ensembling (`0/10`) vs. **Ours (`10/10`)** | Diffusion Policy (Pretrained ResNet18, 8k DDIM) vs. **Ours (`10/10`)** |
+| :---: | :---: |
+| ![ACT vs Ours](assets/demos/demo_compare_act_vs_ours.gif) | ![DP vs Ours](assets/demos/demo_compare_dp_vs_ours.gif) |
+| *Left: ACT+TE moves smoothly but misses target (`0/10`). Right: Ours recovers in 1 shot.* | *Left: DP R18 8k creeps slowly under 0.5s horizon. Right: Ours nails far-right `[162, -105] mm` in 1 shot.* |
+
+---
+
+## Full Dual-View Closed-Loop Demos (TOP + WRIST)
 
 | Left-Side VLA Failure → Single-Shot Geometric Recovery | Far-Right VLA Failure → Single-Shot Geometric Recovery |
 | :---: | :---: |
@@ -64,6 +73,7 @@ flowchart LR
 | :--- | :---: | :---: | :---: | :--- |
 | ACT 20k (open-loop `n_action_steps=100`) | 0/8 (0%) | — | **0/8 (0%)** | Severe trajectory drift & jitter |
 | ACT 20k + Temporal Ensembling (`coeff=0.01, steps=1`) | 0/10 (0%) | — | **0/10 (0%)** | Eliminates jitter & smooths motion, isolating visual-spatial generalization as the root bottleneck |
+| Diffusion Policy (from scratch / ImageNet ResNet18 8k & 16k) | 0% | — | **0%** | 16k + BatchNorm overfits cross-day lighting; 8k DDIM-12 finds left direction but creeps slowly on 0.53 s horizon |
 | Pure SmolVLA 16k (50 demos, historical best) | 4/10 (40%) | — | **4/10 (40%)** | Original 10-trial baseline |
 | Uncalibrated 2D Agentic (prior attempts) | — | — | **3/10 – 4/10** | 2D pixel servoing + mid-grasp pauses; no gain |
 | Geometric-Agentic v1 (online VLM + 1-pt offset) | 2/10 (20%) | 3/8 (37.5%) | **5/10 (50%)** | Left/holder-adjacent `3/3`; validated fallen-holder & base dead-zone safety aborts ([log](docs/results/run1_online_vlm_summary.txt)) |
