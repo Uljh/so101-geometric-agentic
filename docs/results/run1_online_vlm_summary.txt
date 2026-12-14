@@ -1,0 +1,21 @@
+SO-101 Calibrated Geometric-Agentic (online) + SmolVLA 16k Evaluation Summary
+Created: 2026-12-14T00:22:29
+Model  : ./models\smolvla_sponge_b96_20k\checkpoints\016000\pretrained_model
+Agent  : online (Gemini 4 Neon online VLM)
+Trials : 10 | VLA window: 22.0s | Max recoveries: 2
+------------------------------------------------------------------------
+Phase 1 Pure SmolVLA 16k Autonomous Success : 2/10 (20.0%)
+Phase 3 Calibrated Geometric Recovery Saves : 3/8 failed VLA trials (37.5%)
+Total End-to-End Task Success               : 5/10 (50.0%)
+------------------------------------------------------------------------
+Per-Trial Breakdown:
+  Trial 01: success=True | outcome=vla_success | vla_s=22.0s | recoveries=0 | brain_wait=58.0s
+  Trial 02: success=False | outcome=failed | vla_s=22.0s | recoveries=0 | brain_wait=60.9s
+  Trial 03: success=False | outcome=failed | vla_s=22.0s | recoveries=0 | brain_wait=76.8s
+  Trial 04: success=True | outcome=recovered_success | vla_s=22.0s | recoveries=1 | brain_wait=202.9s
+  Trial 05: success=True | outcome=recovered_success | vla_s=22.0s | recoveries=1 | brain_wait=165.5s
+  Trial 06: success=True | outcome=recovered_success | vla_s=22.0s | recoveries=1 | brain_wait=191.8s
+  Trial 07: success=False | outcome=failed | vla_s=22.0s | recoveries=2 | brain_wait=474.2s
+  Trial 08: success=True | outcome=vla_success | vla_s=22.0s | recoveries=0 | brain_wait=170.5s
+  Trial 09: success=False | outcome=failed | vla_s=22.0s | recoveries=2 | brain_wait=408.1s
+  Trial 10: success=False | outcome=failed | vla_s=22.0s | recoveries=2 | brain_wait=278.5s

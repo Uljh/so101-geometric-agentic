@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+*.egg-info/
+hand_eye/exchange/
+hand_eye/data/bg_table_clean.png
+hand_eye/data/pen_holder_pixel.json
+eval_result/
+models/
+datasets/
+.DS_Store
+Thumbs.db
